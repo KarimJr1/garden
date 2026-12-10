@@ -1732,7 +1732,10 @@
 
       const resetButton = document.getElementById('flower-reset');
       if (resetButton) {
-        resetButton.addEventListener('click', function () {
+        const resetFlowerCounter = function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+
           state.flowersCollected = 0;
 
           if (flowerCountLabel) {
@@ -1740,7 +1743,9 @@
           }
 
           saveProgress();
-        });
+        };
+
+        resetButton.addEventListener('click', resetFlowerCounter);
       }
 
       window.addEventListener('resize', resize);
