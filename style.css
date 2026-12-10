@@ -1,0 +1,379 @@
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #243c2b;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* FPS */
+#fps {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 5px);
+  right: calc(env(safe-area-inset-right, 0px) + 5px);
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  font: 12px monospace;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Flower counter */
+#flower-counter {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  left: calc(env(safe-area-inset-left, 0px) + 16px);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: 2px solid #f5d9bd;
+  border-radius: 14px;
+  background: rgba(39, 54, 36, 0.88);
+  color: #fff7e9;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  direction: ltr;
+  pointer-events: none;
+}
+
+.flower-icon {
+  font-size: 25px;
+}
+
+#flower-count {
+  color: #ffb6c6;
+  min-width: 22px;
+  text-align: center;
+}
+
+.flower-total {
+  font-size: 15px;
+  color: #e8d9c6;
+}
+
+/* Music controls */
+#music-controls {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: calc(env(safe-area-inset-right, 0px) + 16px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 2px solid #f5d9bd;
+  border-radius: 14px;
+  background: rgba(39, 54, 36, 0.9);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+  z-index: 25;
+  direction: ltr;
+}
+
+#music-toggle {
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid #e9b5a9;
+  border-radius: 9px;
+  background: #fff3e8;
+  color: #744c4b;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#music-toggle:active {
+  transform: translateY(2px);
+}
+
+#music-controls label {
+  font-size: 17px;
+}
+
+#music-volume {
+  width: 75px;
+  accent-color: #e9b5a9;
+  cursor: pointer;
+}
+
+/* Message overlay */
+#message-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: rgba(15, 25, 17, 0.42);
+  z-index: 30;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#message-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#message-box {
+  width: min(390px, 88vw);
+  max-height: 85%;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 24px 20px;
+  border: 3px solid #e9b5a9;
+  border-radius: 22px;
+  background: #fff3e8;
+  box-shadow:
+    0 8px 0 #bd8b79,
+    0 15px 35px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  direction: rtl;
+  transform: translateY(12px) scale(0.92);
+  transition: transform 0.3s ease;
+}
+
+#message-overlay:not(.hidden) #message-box {
+  transform: translateY(0) scale(1);
+}
+
+#message-flower {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+#message-text {
+  margin: 0;
+  color: #744c4b;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+#message-hint {
+  margin-top: 12px;
+  font-size: 20px;
+}
+
+/* On-screen movement controls */
+#dpad {
+  display: none;
+  position: fixed;
+  left: calc(env(safe-area-inset-left, 0px) + 20px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  box-sizing: border-box;
+  width: clamp(125px, 30vmin, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(20, 38, 20, 0.48);
+  border: 2px solid rgba(241, 236, 216, 0.45);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  z-index: 15;
+}
+
+#dpad .arrow {
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  background: rgba(241, 236, 216, 0.7);
+  pointer-events: none;
+  transition: background 0.1s ease;
+}
+
+#dpad .up {
+  top: 8%;
+  left: 35%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+#dpad .down {
+  bottom: 8%;
+  left: 35%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+#dpad .left {
+  left: 8%;
+  top: 35%;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+#dpad .right {
+  right: 8%;
+  top: 35%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+#dpad .arrow.active {
+  background: #c8df83;
+}
+
+/* Touch devices */
+@media (hover: none) and (pointer: coarse) {
+  #dpad {
+    display: block;
+  }
+}
+
+/* Small portrait screens */
+@media (max-width: 600px) and (orientation: portrait) {
+  #flower-counter {
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    left: calc(env(safe-area-inset-left, 0px) + 10px);
+    gap: 5px;
+    padding: 7px 10px;
+    font-size: 17px;
+    border-radius: 11px;
+  }
+
+  .flower-icon {
+    font-size: 21px;
+  }
+
+  .flower-total {
+    font-size: 12px;
+  }
+
+  #music-controls {
+    top: calc(env(safe-area-inset-top, 0px) + 65px);
+    right: calc(env(safe-area-inset-right, 0px) + 10px);
+    padding: 6px 8px;
+    gap: 5px;
+    border-radius: 11px;
+  }
+
+  #music-toggle {
+    min-height: 34px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  #music-controls label {
+    font-size: 15px;
+  }
+
+  #music-volume {
+    width: 52px;
+  }
+
+  #dpad {
+    left: calc(env(safe-area-inset-left, 0px) + 14px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    width: clamp(125px, 34vmin, 165px);
+  }
+
+  #message-box {
+    width: min(360px, 88vw);
+    padding: 20px 16px;
+  }
+}
+
+/* Small landscape screens */
+@media (max-width: 900px) and (orientation: landscape) {
+  #flower-counter {
+    top: calc(env(safe-area-inset-top, 0px) + 8px);
+    left: calc(env(safe-area-inset-left, 0px) + 10px);
+    padding: 6px 9px;
+    font-size: 15px;
+    gap: 5px;
+  }
+
+  .flower-icon {
+    font-size: 19px;
+  }
+
+  .flower-total {
+    font-size: 11px;
+  }
+
+  #music-controls {
+    top: calc(env(safe-area-inset-top, 0px) + 8px);
+    right: calc(env(safe-area-inset-right, 0px) + 10px);
+    padding: 5px 7px;
+    gap: 5px;
+  }
+
+  #music-toggle {
+    min-height: 30px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+  #music-controls label {
+    font-size: 14px;
+  }
+
+  #music-volume {
+    width: 48px;
+  }
+
+  #dpad {
+    left: calc(env(safe-area-inset-left, 0px) + 12px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+    width: clamp(105px, 24vmin, 145px);
+  }
+
+  #message-box {
+    max-height: 78%;
+    padding: 14px 16px;
+  }
+
+  #message-flower {
+    font-size: 30px;
+    margin-bottom: 4px;
+  }
+
+  #message-text {
+    font-size: clamp(16px, 3vw, 21px);
+  }
+
+  #message-hint {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+}
+
+/* Very short screens */
+@media (max-height: 420px) {
+  #dpad {
+    width: clamp(95px, 23vmin, 125px);
+  }
+
+  #message-box {
+    max-height: 72%;
+    padding: 12px 14px;
+  }
+}
+
+/* Keep touch controls visible when touch is detected */
+body.show-touch #dpad {
+  display: block;
+}
