@@ -57,6 +57,13 @@ body {
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
   z-index: 10;
   direction: ltr;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.flower-icon,
+#flower-count,
+.flower-total {
   pointer-events: none;
 }
 
@@ -71,8 +78,9 @@ body {
 }
 
 #flower-reset {
-  width: 25px;
-  height: 25px;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: 1px solid rgba(245, 217, 189, 0.7);
   border-radius: 50%;
@@ -81,6 +89,9 @@ body {
   font: bold 19px/1 Arial, sans-serif;
   cursor: pointer;
   pointer-events: auto;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 2;
   display: grid;
   place-items: center;
 }
