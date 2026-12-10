@@ -70,6 +70,26 @@ body {
   text-align: center;
 }
 
+#flower-reset {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid rgba(245, 217, 189, 0.7);
+  border-radius: 50%;
+  background: rgba(255, 243, 232, 0.16);
+  color: #fff7e9;
+  font: bold 19px/1 Arial, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+}
+
+#flower-reset:active {
+  transform: rotate(-45deg) scale(0.92);
+  background: rgba(255, 243, 232, 0.3);
+}
+
 .flower-total {
   font-size: 15px;
   color: #e8d9c6;
