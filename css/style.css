@@ -377,3 +377,17 @@ body {
 body.show-touch #dpad {
   display: block;
 }
+
+
+/* iPhone/iPad Safari controls media volume with the device buttons. */
+.ios-audio #music-volume,
+.ios-audio #music-controls label {
+  display: none;
+}
+
+.ios-audio #music-controls::after {
+  content: "الصوت من أزرار الآيفون";
+  color: #fff3e8;
+  font: 11px Arial, sans-serif;
+  white-space: nowrap;
+}
