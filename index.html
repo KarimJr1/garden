@@ -1,15 +1,25 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#243c2b">
-  <title>A Garden for Maryam</title>
+  <title>Yoma Garden</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <canvas id="game"></canvas>
+
+  <!-- Welcome screen -->
+  <div id="welcome-screen">
+    <div id="welcome-card">
+      <div id="welcome-flower">🌷</div>
+      <h1>Welcome to Yoma garden</h1>
+      <p>A little world made with love</p>
+      <button id="start-game" type="button">START GAME</button>
+      <div id="welcome-hearts">✿ &nbsp; ♥ &nbsp; ✿</div>
+    </div>
+  </div>
 
   <div id="fps"></div>
 
@@ -18,12 +28,12 @@
     <span class="flower-icon">🌷</span>
     <span id="flower-count">0</span>
     <span class="flower-total">/ 100</span>
-    <button id="flower-reset" type="button" aria-label="إعادة عداد الورد" title="إعادة العداد">↻</button>
+    <button id="flower-reset" type="button" aria-label="Reset flower counter" title="Reset counter">↻</button>
   </div>
 
   <!-- Music controls -->
   <div id="music-controls" dir="ltr">
-    <button id="music-toggle" type="button">▶ تشغيل Snowman</button>
+    <button id="music-toggle" type="button">▶ Play Snowman</button>
     <label for="music-volume">🔊</label>
     <input
       id="music-volume"
@@ -65,17 +75,21 @@
     musicButton.addEventListener("click", async () => {
       if (GardenMusic.isPlaying()) {
         GardenMusic.pause();
-        musicButton.textContent = "▶ تشغيل Snowman";
+        musicButton.textContent = "▶ Play Snowman";
       } else {
         const played = await GardenMusic.play();
         musicButton.textContent = played
-          ? "⏸ إيقاف Snowman"
-          : "▶ حاول التشغيل تاني";
+          ? "⏸ Pause Snowman"
+          : "▶ Try playing again";
       }
     });
 
     volumeSlider.addEventListener("input", (event) => {
       GardenMusic.setVolume(Number(event.target.value) / 100);
+    });
+
+    document.getElementById("start-game").addEventListener("click", () => {
+      document.getElementById("welcome-screen").classList.add("welcome-hidden");
     });
   </script>
   <script src="js/main.js"></script>
