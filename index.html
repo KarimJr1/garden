@@ -11,7 +11,7 @@
   <canvas id="game"></canvas>
 
   <!-- Welcome screen -->
-  <div id="welcome-screen">
+  <div id="welcome-screen" style="position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;padding:22px!important;background:rgba(17,35,22,.88)!important;z-index:2147483647!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;">
     <div id="welcome-card">
       <div id="welcome-flower">🌷</div>
       <h1>Welcome to Yoma garden</h1>
@@ -89,7 +89,11 @@
     });
 
     document.getElementById("start-game").addEventListener("click", () => {
-      document.getElementById("welcome-screen").classList.add("welcome-hidden");
+      const welcome = document.getElementById("welcome-screen");
+      welcome.style.setProperty("opacity", "0", "important");
+      welcome.style.setProperty("visibility", "hidden", "important");
+      welcome.style.setProperty("pointer-events", "none", "important");
+      welcome.classList.add("welcome-hidden");
     });
   </script>
   <script src="js/main.js"></script>
