@@ -637,8 +637,8 @@
     const playerX = state.player.x + cfg.character.width / 2;
     const playerY = state.player.y + cfg.character.height / 2;
 
-    // Butterflies drift a short distance away when Maryam approaches,
-    // then ease back to their original flight area when she leaves.
+    // Butterflies gently visit nearby flowers, hovering around the petals.
+    // If Maryam comes close, they flutter away and return after she leaves.
     butterflies.forEach(butterfly => {
       butterfly.phase += dt * 2 * butterfly.speed;
 
@@ -652,14 +652,41 @@
         const safeDistance = Math.max(distance, 1);
         targetX = (dx / safeDistance) * 72;
         targetY = (dy / safeDistance) * 58 - 18;
+      } else {
+        let nearestFlower = null;
+        let nearestFlowerDistance = 185;
+
+        flowers.forEach(flower => {
+          const flowerDistance = Math.hypot(
+            flower.x - butterfly.x,
+            flower.y - butterfly.y
+          );
+
+          if (flowerDistance < nearestFlowerDistance) {
+            nearestFlowerDistance = flowerDistance;
+            nearestFlower = flower;
+          }
+        });
+
+        if (nearestFlower) {
+          const flowerDx = nearestFlower.x - butterfly.x;
+          const flowerDy = nearestFlower.y - butterfly.y;
+          targetX = Math.max(-58, Math.min(58, flowerDx * 0.48));
+          targetY = Math.max(-48, Math.min(48, flowerDy * 0.48 - 13));
+        }
       }
 
-      const ease = 1 - Math.exp(-dt * 3.2);
+      const ease = 1 - Math.exp(-dt * 2.4);
       butterfly.fleeX += (targetX - butterfly.fleeX) * ease;
       butterfly.fleeY += (targetY - butterfly.fleeY) * ease;
     });
 
-    // Birds make a wider, quicker escape, then gradually return to their path.
+    // A nearby bird getting startled alerts its neighbours too, creating
+    // a soft flock reaction instead of every bird escaping independently.
+    const startledBirds = birds.filter(bird =>
+      Math.hypot(bird.x - playerX, bird.y - playerY) < 185
+    );
+
     birds.forEach(bird => {
       bird.phase += dt;
       bird.x += bird.speed * dt;
@@ -676,6 +703,30 @@
         const safeDistance = Math.max(distance, 1);
         targetX = (dx / safeDistance) * 175;
         targetY = (dy / safeDistance) * 125 - 35;
+      } else {
+        let alarmBird = null;
+        let alarmDistance = 135;
+
+        startledBirds.forEach(otherBird => {
+          if (otherBird === bird) return;
+          const flockDistance = Math.hypot(
+            otherBird.x - bird.x,
+            otherBird.y - bird.y
+          );
+
+          if (flockDistance < alarmDistance) {
+            alarmDistance = flockDistance;
+            alarmBird = otherBird;
+          }
+        });
+
+        if (alarmBird) {
+          const flockDx = bird.x - alarmBird.x;
+          const flockDy = bird.y - alarmBird.y;
+          const safeDistance = Math.max(Math.hypot(flockDx, flockDy), 1);
+          targetX = (flockDx / safeDistance) * 72 + alarmBird.fleeX * 0.25;
+          targetY = (flockDy / safeDistance) * 48 + alarmBird.fleeY * 0.25 - 12;
+        }
       }
 
       const ease = 1 - Math.exp(-dt * 2.6);
