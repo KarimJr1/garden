@@ -88,12 +88,19 @@
       GardenMusic.setVolume(Number(event.target.value) / 100);
     });
 
-    document.getElementById("start-game").addEventListener("click", () => {
+    document.getElementById("start-game").addEventListener("click", async () => {
+      // Start audio directly inside this tap so iPhone Safari accepts playback.
+      const playback = GardenMusic.play();
       const welcome = document.getElementById("welcome-screen");
       welcome.style.setProperty("opacity", "0", "important");
       welcome.style.setProperty("visibility", "hidden", "important");
       welcome.style.setProperty("pointer-events", "none", "important");
       welcome.classList.add("welcome-hidden");
+
+      const played = await playback;
+      musicButton.textContent = played
+        ? "⏸ Pause Snowman"
+        : "▶ Play Snowman";
     });
   </script>
   <script src="js/main.js"></script>
