@@ -1730,6 +1730,19 @@
         flowerCountLabel.textContent = state.flowersCollected;
       }
 
+      const resetButton = document.getElementById('flower-reset');
+      if (resetButton) {
+        resetButton.addEventListener('click', function () {
+          state.flowersCollected = 0;
+
+          if (flowerCountLabel) {
+            flowerCountLabel.textContent = '0';
+          }
+
+          saveProgress();
+        });
+      }
+
       window.addEventListener('resize', resize);
 
       if (window.ResizeObserver) {
